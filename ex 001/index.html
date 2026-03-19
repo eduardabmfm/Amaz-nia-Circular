@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazônia Circular</title>
+
+<style>
+    body {
+        font-family: Arial;
+        margin: 0;
+        background: #f4f4f4;
+    }
+
+    header {
+        background: #2e7d32;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav {
+        background: #1b5e20;
+        padding: 10px;
+        text-align: center;
+    }
+
+    nav a {
+        color: white;
+        margin: 10px;
+        text-decoration: none;
+    }
+
+    section {
+        padding: 20px;
+        margin: 15px;
+        background: white;
+        border-radius: 8px;
+    }
+
+    input, button {
+        padding: 10px;
+        margin: 5px;
+    }
+
+    button {
+        background: #2e7d32;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .card {
+        background: #e8f5e9;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 8px;
+    }
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Amazônia Circular</h1>
+    <p>Marketplace de Aparas Plásticas</p>
+</header>
+
+<nav>
+    <a href="#descricao">Descrição</a>
+    <a href="#cadastro">Cadastrar</a>
+    <a href="#lista">Materiais</a>
+</nav>
+
+<section id="descricao">
+    <h2>📌 Sobre o Projeto</h2>
+    <p>
+        Plataforma para conectar empresas que produzem resíduos plásticos com
+        empresas que reutilizam esse material, promovendo sustentabilidade.
+    </p>
+</section>
+
+<section id="cadastro">
+    <h2>➕ Cadastrar Apara</h2>
+
+    <input type="text" id="tipo" placeholder="Tipo de resina">
+    <input type="text" id="cor" placeholder="Cor">
+    <input type="number" id="quantidade" placeholder="Quantidade (kg)">
+    <input type="text" id="localizacao" placeholder="Localização">
+
+    <button onclick="cadastrar()">Cadastrar</button>
+</section>
+
+<section id="busca">
+    <h2>🔍 Buscar Material</h2>
+    <input type="text" id="buscaInput" placeholder="Digite o tipo..." onkeyup="buscar()">
+</section>
+
+<section id="lista">
+    <h2>📦 Materiais Disponíveis</h2>
+    <div id="materiais"></div>
+</section>
+
+<script>
+    let listaAparas = [];
+
+    function cadastrar() {
+        let tipo = document.getElementById("tipo").value;
+        let cor = document.getElementById("cor").value;
+        let quantidade = document.getElementById("quantidade").value;
+        let localizacao = document.getElementById("localizacao").value;
+
+        if(tipo === "" || cor === "" || quantidade === "" || localizacao === "") {
+            alert("Preencha todos os campos!");
+            return;
+        }
+
+        let apara = {
+            tipo,
+            cor,
+            quantidade,
+            localizacao
+        };
+
+        listaAparas.push(apara);
+        mostrar();
+
+        document.getElementById("tipo").value = "";
+        document.getElementById("cor").value = "";
+        document.getElementById("quantidade").value = "";
+        document.getElementById("localizacao").value = "";
+    }
+
+    function mostrar(lista = listaAparas) {
+        let div = document.getElementById("materiais");
+        div.innerHTML = "";
+
+        lista.forEach((item) => {
+            div.innerHTML += `
+                <div class="card">
+                    <p><strong>Tipo:</strong> ${item.tipo}</p>
+                    <p><strong>Cor:</strong> ${item.cor}</p>
+                    <p><strong>Quantidade:</strong> ${item.quantidade} kg</p>
+                    <p><strong>Localização:</strong> ${item.localizacao}</p>
+                </div>
+            `;
+        });
+    }
+
+    function buscar() {
+        let texto = document.getElementById("buscaInput").value.toLowerCase();
+
+        let filtrados = listaAparas.filter(item =>
+            item.tipo.toLowerCase().includes(texto)
+        );
+
+        mostrar(filtrados);
+    }
+</script>
+
+</body>
+</html>
